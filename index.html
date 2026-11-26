@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SCRAPJACK">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>SCRAPJACK: The Great Model Heist</title>
+<style>
+  :root {
+    --sai-t: env(safe-area-inset-top, 0px);
+    --sai-r: env(safe-area-inset-right, 0px);
+    --sai-b: env(safe-area-inset-bottom, 0px);
+    --sai-l: env(safe-area-inset-left, 0px);
+  }
+  html, body {
+    margin: 0; height: 100%; background: #000; overflow: hidden;
+    position: fixed; inset: 0; width: 100%;
+    touch-action: none;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none;
+    overscroll-behavior: none;
+  }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    padding: var(--sai-t) var(--sai-r) var(--sai-b) var(--sai-l);
+    box-sizing: border-box;
+  }
+  canvas#game {
+    image-rendering: pixelated; image-rendering: crisp-edges;
+    display: block; background: #0d0b14; outline: none;
+    touch-action: none;
+    -webkit-user-select: none; user-select: none;
+  }
+  noscript { color: #ffd93b; font: 16px monospace; }
+  #rotate[hidden] { display: none !important; }
+  #rotate {
+    position: fixed; inset: 0; z-index: 30;
+    background: #0d0b14; color: #f4f1e8;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 18px; text-align: center;
+    font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+    padding: max(24px, var(--sai-t)) max(24px, var(--sai-r)) max(24px, var(--sai-b)) max(24px, var(--sai-l));
+    touch-action: manipulation;
+  }
+  .rotate-phone {
+    width: 52px; height: 92px;
+    border: 4px solid #ffd93b; border-radius: 10px;
+    position: relative;
+    animation: spinphone 1.8s ease-in-out infinite;
+  }
+  .rotate-phone::after {
+    content: ""; position: absolute; left: 50%; bottom: 8px;
+    width: 14px; height: 4px; margin-left: -7px; background: #ffd93b; border-radius: 2px;
+  }
+  @keyframes spinphone {
+    0%, 35% { transform: rotate(0deg); }
+    55%, 100% { transform: rotate(90deg); }
+  }
+  #rotate h1 { margin: 0; color: #ffd93b; font-size: 22px; letter-spacing: 0.08em; }
+  #rotate p { margin: 0; color: #a9b1c4; font-size: 14px; max-width: 260px; line-height: 1.4; }
+  #play-anyway {
+    background: #ffd93b; color: #0d0b14; border: 0;
+    font: inherit; font-weight: 700; letter-spacing: 0.06em;
+    padding: 14px 24px; min-height: 48px; min-width: 220px;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="320" height="180" tabindex="0"></canvas>
+<div id="rotate" hidden>
+  <div class="rotate-phone" aria-hidden="true"></div>
+  <h1>ROTATE YOUR PHONE</h1>
+  <p>SCRAPJACK PLAYS BEST IN LANDSCAPE</p>
+  <button type="button" id="play-anyway">TAP TO PLAY ANYWAY</button>
+</div>
+<noscript>SCRAPJACK needs JavaScript and an HTML5 canvas.</noscript>
+<script src="js/util.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/core.js"></script>
+<script src="js/bosses.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
